@@ -1,0 +1,63 @@
+# ===== Unity 自动生成目录（不进入版本库）=====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# ===== Unity 自动生成的 IDE 工程文件 =====
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ===== 构建产物与缓存 =====
+*.apk
+*.aab
+*.app
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt
+**/Assets/AddressableAssetsData/*/*.bin*
+**/Assets/StreamingAssets/aa.meta
+**/Assets/StreamingAssets/aa/*
+
+# ===== 编辑器与系统文件 =====
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== Plastic SCM 工作区元数据 =====
+.plastic/
+
+# ===== 超大模型文件（单文件超过 GitHub 100MB 限制，请按 README 说明本地放置）=====
+Assets/buildingModels/LuShanHuiYi.obj
+Assets/buildingModels/LuShanHuiYi.obj.meta
+Assets/buildingModels/Meshy_AI_lushanhuiyi_0402071713_texture.glb
+Assets/buildingModels/Meshy_AI_lushanhuiyi_0402071713_texture.glb.meta
+Assets/buildingModels/Meshy_AI_lushanhuiyi_0402071713_texture.bin
+Assets/buildingModels/Meshy_AI_lushanhuiyi_0402071713_texture.bin.meta
+
+# ===== 本地访问凭证（Cesium ion 令牌，禁止提交）=====
+Assets/CesiumSettings/Resources/CesiumIonServers/ion.cesium.com.asset
+Assets/CesiumSettings/Resources/CesiumIonServers/ion.cesium.com.asset.meta
