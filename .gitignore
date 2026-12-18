@@ -61,3 +61,8 @@ Assets/buildingModels/Meshy_AI_lushanhuiyi_0402071713_texture.bin.meta
 # ===== 本地访问凭证（Cesium ion 令牌，禁止提交）=====
 Assets/CesiumSettings/Resources/CesiumIonServers/ion.cesium.com.asset
 Assets/CesiumSettings/Resources/CesiumIonServers/ion.cesium.com.asset.meta
+
+# ===== 本地论文/文档原件（可能含个人信息，不提交；README 仅引用提取出的图片）=====
+/*.docx
+/*.doc
+/*.pdf

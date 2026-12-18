@@ -13,6 +13,7 @@
 ## 目录
 
 - [项目简介](#项目简介)
+- [效果预览](#效果预览)
 - [核心功能](#核心功能)
 - [技术架构](#技术架构)
 - [工程结构](#工程结构)
@@ -39,6 +40,59 @@
 | 主场景 | `Assets/Scenes/MountainLuScene.unity` |
 
 系统不依赖任何预烘焙的地形网格，而是在运行时按视锥与层级流式加载全球地形与建筑瓦片，因此既能在米级精度下观察山体细节，也能一键飞出庐山俯瞰区域地貌。
+
+## 效果预览
+
+> 本节效果图与后文的架构/流程图集均整理自项目配套毕业论文《基于复合三维引擎的庐山地理实景平台设计与研发》。
+
+### 研究区概况
+
+<p align="center">
+  <img src="docs/images/screenshots/study-area.png" alt="庐山研究区区位与高程概况图" width="88%">
+</p>
+<p align="center"><sub>图 1.2　研究区概况：庐山位于江西省北部，主峰汉阳峰一带高程约 1530 m，山体呈东北—西南走向的地垒式断块山</sub></p>
+
+### 平台主界面与路线总览
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/screenshots/route-lulin-ruqin.png" alt="如琴湖—芦林湖线路总览"></td>
+    <td width="50%"><img src="docs/images/screenshots/route-wangjiapo-2.png" alt="王家坡路线与牯岭镇全景"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>图 4.6　如琴湖—芦林湖线路：蓝色路线贴合真实地形与湖面展布</sub></td>
+    <td align="center"><sub>图 4.8　王家坡路线视角 2：绿色路线沿山脊延伸，左下为牯岭镇建筑群</sub></td>
+  </tr>
+</table>
+
+### 实习路线细节
+
+<p align="center">
+  <img src="docs/images/screenshots/route-wulaofeng.png" alt="五老峰附近黄色路线细节" width="32%">
+  <img src="docs/images/screenshots/route-dayueshan-reservoir.png" alt="大月山水库附近红色路线与节点" width="32%">
+  <img src="docs/images/screenshots/route-wangjiapo-1.png" alt="王家坡附近绿色路线近景" width="32%">
+</p>
+<p align="center"><sub>图 4.4 / 图 4.5 / 图 4.7　五老峰（黄）、大月山水库（红）、王家坡（绿）附近路线细节，路点以球体节点标记并抬升于地表之上</sub></p>
+
+### 地形坡度热力分析
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/screenshots/slope-heatmap-overview.png" alt="庐山 20km×20km 矩形坡度热力总览"></td>
+    <td width="50%"><img src="docs/images/screenshots/slope-heatmap-detail.png" alt="庐山山顶坡度热力渲染细节"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>图 4.13　庐山 20 km × 20 km 矩形坡度热力总览（绿→黄→橙→红表示坡度升高）</sub></td>
+    <td align="center"><sub>图 4.14　山顶区域坡度分析与热力渲染细节，热力网格与路线叠加显示</sub></td>
+  </tr>
+</table>
+
+### 景点子场景飞行
+
+<p align="center">
+  <img src="docs/images/screenshots/subscene-ruqinhu.png" alt="如琴湖子场景飞行效果" width="85%">
+</p>
+<p align="center"><sub>图 4.17　如琴湖子场景效果：通过 CesiumFlyToController 在 ECEF 坐标系下平滑飞抵景点锚点，湖面、路线与景点标注同屏呈现</sub></p>
 
 ## 核心功能
 
@@ -102,6 +156,58 @@ flowchart TB
     UI --> SLOPE
 ```
 
+### 架构与流程图集
+
+以下图集摘自毕业论文第 1、3、4 章，可与上图及 `Assets/Scripts/` 源码对照阅读。
+
+**① 技术路线总览（图 1.1）**——从平台架构、多源数据集成、核心功能实现到应用输出的四阶段研究路线：
+
+<p align="center">
+  <img src="docs/images/architecture/tech-roadmap.png" alt="技术路线图：平台架构、数据集成、功能实现、应用输出" width="96%">
+</p>
+
+**② 双引擎耦合总体架构（图 3.1–3.2）**——GIS 引擎与游戏引擎的空间语义对齐、数据互操作层与双向数据流，以及松/紧耦合范式对比和 Cesium for Unity 插件式集成方案：
+
+<p align="center">
+  <img src="docs/images/architecture/dual-engine-coupling.png" alt="双擎耦合总体架构、松耦合与紧耦合架构对比、Cesium for Unity 插件式集成方案" width="100%">
+</p>
+
+**③ 系统总体架构（图 3.8）**——数据层、服务层、引擎层、表现层四层结构及数据流向：
+
+<p align="center">
+  <img src="docs/images/architecture/system-architecture.png" alt="庐山三维地理实景平台系统总体架构示意图" width="96%">
+</p>
+
+**④ 双模式数据加载策略（图 3.9）**——Cesium ion 云端 3D Tiles 流式加载与本地 CSV / 模型静态加载两条链路，在统一数据对象层汇入渲染管线：
+
+<p align="center">
+  <img src="docs/images/architecture/dual-mode-loading.png" alt="云端流式加载与本地静态加载双模式架构" width="92%">
+</p>
+
+**⑤ 实习路线数据解析流程（图 4.2）**——两步路 App 采集 KML、ArcGIS 处理导出 CSV、Unity 中按步长采样为 `List<LatLngPoint>` 的完整数据管线：
+
+<p align="center">
+  <img src="docs/images/architecture/route-data-pipeline.png" alt="路线数据从两步路 KML 到 Unity CSV 解析的技术逻辑架构" width="100%">
+</p>
+
+**⑥ 路线渲染流程（图 4.3）**——CSV 采样、椭球体节点实例化循环、`LineRenderer` 与每帧更新协程构成的贴合地形渲染机制：
+
+<p align="center">
+  <img src="docs/images/architecture/route-rendering-flow.png" alt="实习路线渲染流程：节点实例化循环与帧率更新机制" width="92%">
+</p>
+
+**⑦ 坡度分析与热力渲染全流程（图 4.9）**——高程采样、规则网格重建、Horn 算子梯度估计、坡度图生成、网格 UV 编码到 Shader 热力渲染的六步流水线：
+
+<p align="center">
+  <img src="docs/images/architecture/slope-analysis-flow.png" alt="基于 Cesium for Unity 的实时坡度分析与热力渲染六步流程" width="100%">
+</p>
+
+**⑧ 热力图 Shader 渲染流程（图 4.12）**——URP 透明混合状态配置、顶点 UV 传递、片元着色器五级坡度颜色映射与透明度曲线：
+
+<p align="center">
+  <img src="docs/images/architecture/slope-shader-flow.png" alt="坡度梯度热力图 URP 自定义 Shader 渲染流程" width="100%">
+</p>
+
 ## 工程结构
 
 ```text
@@ -122,6 +228,7 @@ MountLuUpLoad_副本/
 │   ├── UI/                            # UI 图片资源
 │   ├── Settings/                      # URP 管线、Renderer、后处理配置
 │   └── CesiumSettings/                # Cesium ion 服务与缓存配置
+├── docs/images/                       # 论文配套架构图与效果截图（README 引用）
 ├── Packages/manifest.json             # 依赖（Cesium for Unity、URP、TMP 等）
 └── ProjectSettings/                   # Unity 工程设置
 ```
@@ -211,4 +318,4 @@ MountLuUpLoad_副本/
 
 ---
 
-本项目用于实景三维仿真与地理可视化技术的研究与展示。地理数据归 Cesium ion 及各原始数据提供方所有，使用前请遵守相应授权条款。
+本项目用于实景三维仿真与地理可视化技术的研究与展示，配套毕业论文为《基于复合三维引擎的庐山地理实景平台设计与研发》，README 中的架构图与效果图均整理自该论文。地理数据归 Cesium ion 及各原始数据提供方所有，使用前请遵守相应授权条款。
